@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Just One Question 💜</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f3e6ff, #e6ccff);
+    text-align: center;
+    color: #4b0082;
+    overflow: hidden;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: clamp(22px, 6vw, 30px);
+    line-height: 1.3;
+    margin-bottom: 15px;
+  }
+
+  img {
+    width: 80%;
+    max-width: 320px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .buttons {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    height: 120px;
+  }
+
+  button {
+    width: 100%;
+    padding: 16px;
+    font-size: 18px;
+    border-radius: 40px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  #yesBtn {
+    background: #8a4fff;
+    color: white;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.6);
+  }
+
+  #noBtn {
+    background: #d9b3ff;
+    color: #4b0082;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+  }
+
+  button:active {
+    transform: scale(0.95);
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: #cc99ff;
+    transform: rotate(45deg);
+    animation: float 8s linear infinite;
+    opacity: 0.5;
+  }
+
+  .heart::before,
+  .heart::after {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background: #cc99ff;
+    border-radius: 50%;
+    position: absolute;
+  }
+
+  .heart::before { top: -7px; left: 0; }
+  .heart::after { left: -7px; top: 0; }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) rotate(45deg); opacity: 0; }
+    50% { opacity: 0.7; }
+    100% { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
+  }
+
+  .final {
+    padding: 20px;
+  }
+
+  .final h1 {
+    font-size: clamp(24px, 6vw, 32px);
+  }
+
+  .final p {
+    font-size: 18px;
+    margin-top: 15px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1 id="title">So… Did you miss me today? 😌💜</h1>
+
+  <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="cute gif">
+
+  <div class="buttons">
+    <button id="yesBtn">Yes 💜</button>
+    <button id="noBtn">No 💔</button>
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+
+  let noTexts = [
+    "Asampete please...",
+    "Asampete please just say you miss me...",
+    "Don't do this to me 😢",
+    "I will be very sad...",
+    "I will be VERY very sad...",
+    "Okay now you're hurting me 😭",
+    "Please please please 🥺",
+    "Just Say you miss me already🥺🥺🥺🥺🥺",
+    "Just press yes already 😌"
+  ];
+
+  let index = 0;
+  let scale = 0.6;
+
+  noBtn.addEventListener("click", () => {
+    // Show YES button
+    yesBtn.style.opacity = 1;
+    yesBtn.style.pointerEvents = "auto";
+
+    // Change NO text
+    if (index < noTexts.length) {
+      noBtn.innerText = noTexts[index];
+      index++;
+    }
+
+    // Grow YES button
+    scale += 0.25;
+    yesBtn.style.transform = `scale(${scale})`;
+
+    // Move NO button randomly within safe area
+    noBtn.style.top = Math.random() * 60 + "%";
+    noBtn.style.left = Math.random() * 60 + "%";
+  });
+
+  yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+      <div class="final">
+        <h1>Finally 😭💜 I knew it! You can't do without me</h1>
+        <img src="https://media.giphy.com/media/3oz8xIsloV7zOmt81G/giphy.gif" style="width:80%; max-width:320px; border-radius:20px;">
+        <p>I love You 💜</p>
+      </div>
+    `;
+
+    for (let i = 0; i < 60; i++) createHeart();
+  });
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 4 + 4) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+  }
+
+  setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
